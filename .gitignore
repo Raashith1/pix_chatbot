@@ -1,0 +1,21 @@
+# IDE
+.idea/
+
+# Virtual Environment
+.venv/
+venv/
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Python Cache
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# ChromaDB
+app/chroma_db/
+app/chromadb/
