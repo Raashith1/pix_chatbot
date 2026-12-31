@@ -4,6 +4,7 @@ from router import  routerLayer
 from pathlib import Path
 from sql import sql_chain
 from translate import to_english, translate
+from agent import agent
 faqs_path = Path(__file__).parent / "resources/printerpix_faqs.csv"
 ingest_faq(faqs_path)
 @st.cache_data(ttl=3600, show_spinner="Thinking...")
@@ -39,7 +40,7 @@ if query:
         st.markdown(query)
     st.session_state["messages"].append({'role':'user','content':query})
 
-    response = cached_ask(query)
+    response = agent(query)
     with st.chat_message('assistant'):
         st.markdown(response)
     st.session_state["messages"].append({'role': 'assistant', 'content': response})
