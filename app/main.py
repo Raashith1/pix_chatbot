@@ -40,7 +40,12 @@ if query:
         st.markdown(query)
     st.session_state["messages"].append({'role':'user','content':query})
 
-    response = agent(query)
+    language, english = to_english(query)
+    print("Language:", language, "| English:", english)
+
+    response = agent(english)
+    if language != "English":
+        response = translate(response, language)
     with st.chat_message('assistant'):
         st.markdown(response)
     st.session_state["messages"].append({'role': 'assistant', 'content': response})
